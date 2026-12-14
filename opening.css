@@ -1,0 +1,226 @@
+.prologue {
+  position: fixed;
+  inset: 0;
+  z-index: 210;
+  isolation: isolate;
+  overflow: hidden;
+  color: #fff7e4;
+  --focus: #ffb675;
+  font: 500 14px/1.12 var(--type);
+  text-transform: uppercase;
+}
+.prologue[hidden] {
+  display: none;
+}
+.prologue canvas {
+  width: 100%;
+  height: 100%;
+  display: block;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.prologue button {
+  min-height: 44px;
+  font: inherit;
+  color: inherit;
+  text-transform: uppercase;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 11px;
+  line-height: 1.2;
+}
+.prologue button:hover {
+  color: #ffc48e;
+}
+.prologue button:focus-visible {
+  outline: 2px solid #ffc48e;
+  outline-offset: 4px;
+}
+.op-head,
+.op-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: absolute;
+  left: 3.55vw;
+  right: 3.55vw;
+  gap: 14px;
+  font-size: clamp(11px, 0.89vw, 16px);
+  letter-spacing: 0.04em;
+}
+.op-head {
+  top: 4vh;
+}
+.op-foot {
+  bottom: 4.1vh;
+}
+.op-logo {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.op-logo svg {
+  width: clamp(34px, 3.3vw, 56px);
+  color: inherit;
+}
+.op-head button svg {
+  width: 18px;
+}
+.op-foot button {
+  letter-spacing: 0.04em;
+}
+.op-bar {
+  display: flex;
+  gap: clamp(6px, 0.6vw, 15px);
+}
+.op-bar button {
+  border-bottom: 1px solid #fff6;
+  width: clamp(42px, 3.55vw, 68px);
+  color: #fff9e7a8;
+  transition: color 0.25s;
+}
+.op-bar button[aria-pressed="true"] {
+  border-bottom: 2px solid #ff9146;
+  color: #fff9e7;
+}
+.op-next {
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  white-space: nowrap;
+}
+.op-next svg {
+  width: 34px;
+  height: 34px;
+  border: 1px solid #fff9e799;
+  padding: 7px;
+  border-radius: 50%;
+}
+.op-footer-title {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+.op-footer-title:before {
+  content: "";
+  display: block;
+  height: 6px;
+  width: 6px;
+  border-radius: 50%;
+  background: #ff9146;
+}
+.op-name {
+  position: absolute;
+  left: 0;
+  right: 0;
+  top: 42%;
+  text-align: center;
+  transform: translateY(-50%);
+  pointer-events: none;
+}
+.op-name svg {
+  color: #fff9e7;
+  width: min(58vw, 97vh);
+  display: block;
+  margin: auto;
+  filter: drop-shadow(0 3px 22px #060904aa);
+}
+.prologue:not([data-kind="0"]) .op-name {
+  display: none;
+}
+@media (max-width: 720px) {
+  .op-head,
+  .op-foot {
+    left: 6vw;
+    right: 6vw;
+  }
+  .op-bar button {
+    width: 35px;
+  }
+  .op-footer-title {
+    display: none;
+  }
+  .op-next {
+    position: static;
+    transform: none;
+  }
+  .op-logo span {
+    font-size: 10px;
+  }
+  .op-name svg {
+    width: 83vw;
+  }
+}
+@media (max-height: 500px) {
+  .op-head {
+    top: 2vh;
+  }
+  .op-foot {
+    bottom: 2vh;
+  }
+}
+
+.film[style*="--handoff"] .theatre[data-chapter="1"] .platform {
+  opacity: var(--handoff, 1) !important;
+  translate: 0 var(--headline-lift, 0px);
+}
+.prologue:has(:focus-visible) :is(.op-head, .op-foot) {
+  opacity: 1 !important;
+}
+.prologue .op-head,
+.prologue .op-foot {
+  text-shadow: 0 1px 5px #070e08;
+}
+@media (max-aspect-ratio: 4/5) {
+  .op-name {
+    top: 49%;
+  }
+}
+@media (max-width: 720px) {
+  .op-bar button {
+    width: clamp(35px, 11.3vw, 44px);
+  }
+}
+@media (max-width: 365px) {
+  .prologue button {
+    gap: 6px;
+  }
+  .op-head,
+  .op-foot {
+    gap: 6px;
+    font-size: 10px;
+  }
+  .op-logo span {
+    font-size: 9px;
+  }
+  .op-next svg {
+    height: 25px;
+    width: 25px;
+    padding: 4px;
+  }
+}
+
+.selected-arch .op-foot {
+  justify-content: center;
+}
+.selected-arch .op-next {
+  position: static;
+  transform: none;
+}
+.prologue:not([hidden]) .op-name {
+  will-change: transform, opacity;
+}
+.prologue[hidden] {
+  display: none !important;
+}
+
+.cinema header[style*="--bar-fade"] {
+  opacity: var(--bar-fade) !important;
+}
+.film[style*="--handoff"]
+  .theatre[data-chapter="1"]
+  :is(.controls, .timeline, .frame-grid, .ticks) {
+  opacity: var(--handoff) !important;
+}

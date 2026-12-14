@@ -1,0 +1,808 @@
+.vz {
+  --lime: #a5ffcd;
+  --orange: #ffaf76;
+  --lineV: #ffffff38;
+  --monoV: 500 clamp(11px, 0.86vw, 16px)/1.42 var(--mono);
+  font-size: clamp(15px, 1.15vw, 24px);
+  color: inherit;
+  letter-spacing: -0.01em;
+}
+.vzHome {
+  margin: 0 0 3.3vw;
+  padding: 3.4vw 0;
+  border-block: 1px solid var(--lineV);
+  --lineV: #362e2548;
+  --lime: #17493f;
+  --orange: #ac491d;
+}
+.vzHomeTitle,
+.vzEnds,
+.vzTicks,
+.vzBarHeading,
+.vzStatus,
+.vzSlider {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 14px;
+}
+.vzHome h3 {
+  font-size: clamp(30px, 2.92vw, 72px);
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+.vzTabs {
+  display: flex;
+  gap: 5px;
+  flex-wrap: wrap;
+}
+.vzTabs button {
+  font-size: clamp(14px, 1.05vw, 23px);
+  font-weight: 530;
+  padding: 0.75em 1.1em;
+  border: 1px solid var(--lineV);
+  line-height: 1.4;
+  min-height: 44px;
+}
+.vzTabs button[aria-pressed="true"] {
+  background: var(--ivory);
+  color: var(--ink);
+}
+.vzHome .vzTabs button[aria-pressed="true"] {
+  background: var(--ink);
+  color: var(--ivory);
+}
+.vzHome button:not(:disabled):hover {
+  color: #154c3f;
+}
+.vzHome .vzTabs button:hover {
+  border-color: var(--ink);
+}
+.vzHome .vzTabs button[aria-pressed="true"]:hover {
+  color: #ffd1a8;
+}
+.vzSplit {
+  display: grid;
+  grid-template-columns: 1.35fr 1fr;
+  align-items: center;
+  gap: 5vw;
+  margin-top: 3vw;
+}
+.vzDonut,
+.vzClock {
+  display: grid;
+  grid-template-columns: 1fr 1.08fr;
+  gap: 2.7vw;
+  align-items: center;
+}
+.vzRound {
+  position: relative;
+  aspect-ratio: 1;
+  display: grid;
+  place-items: center;
+}
+.vzRound svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.vzCenter {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+.vzCenter,
+.vzLegend,
+.vzIntro {
+  flex-direction: column;
+}
+.vzCenter strong {
+  font-size: clamp(36px, 4.3vw, 99px);
+  font-weight: 480;
+  line-height: 1.08;
+  letter-spacing: -0.065em;
+}
+.vzCenter span {
+  font-size: clamp(12px, 1.02vw, 21px);
+  max-width: 52%;
+  line-height: 1.2;
+  margin-top: 0.3em;
+}
+.vzLegend {
+  display: flex;
+}
+.vzLegend button {
+  display: flex;
+  align-items: center;
+  gap: 13px;
+  border-bottom: 1px solid var(--lineV);
+  min-height: 49px;
+  padding: 0.9em 0;
+  line-height: 1.23;
+}
+.vzLegend button i {
+  width: 10px;
+  height: 10px;
+  background: var(--tone);
+  flex: none;
+}
+.vzLegend button[aria-pressed="true"] i {
+  outline: 1px solid var(--tone);
+  outline-offset: 3px;
+}
+.vzLegend button[aria-pressed="true"] {
+  font-weight: 630;
+}
+.vzLegend button b {
+  margin-left: auto;
+  font-weight: 560;
+  font-variant-numeric: tabular-nums;
+}
+.vzColor0 {
+  --tone: #154c3f;
+}
+.vzColor1 {
+  --tone: #b04b1a;
+}
+.vzColor2 {
+  --tone: #94713c;
+}
+.vzArc {
+  stroke: var(--tone);
+  transition:
+    stroke-dashoffset 0.75s,
+    stroke-dasharray 0.75s,
+    stroke-width 0.38s;
+  cursor: pointer;
+  pointer-events: visibleStroke;
+}
+.vzArc:hover {
+  stroke-width: 36px !important;
+}
+.vzNote,
+.vzCredits {
+  font-size: clamp(13px, 0.94vw, 19px);
+  line-height: 1.45;
+  margin-top: 1.3em;
+}
+.vzNote {
+  min-height: 3em;
+}
+.vzCredits a {
+  white-space: nowrap;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.vzHome .vzCredits a:hover {
+  color: var(--lime);
+}
+.vzBarGroup {
+  padding-left: 4.5vw;
+  border-left: 1px solid var(--lineV);
+}
+.vzBarHeading {
+  font-size: clamp(20px, 1.6vw, 38px);
+  font-weight: 545;
+  letter-spacing: -0.025em;
+}
+.vzBarHeading strong {
+  color: var(--lime);
+  font-weight: 550;
+}
+.vzHBar,
+.vzWindow {
+  margin-top: 1.35em;
+}
+.vzTrack {
+  height: clamp(12px, 1.28vw, 32px);
+  background:
+    linear-gradient(90deg, var(--lineV) 1px, transparent 1px) left/33.3333333%
+      100%,
+    #fbfbf31c;
+  border-right: 1px solid var(--lineV);
+  position: relative;
+}
+.vzHome .vzTrack {
+  background-color: #482e1c12;
+}
+.vzTrack i,
+.vzTable i {
+  display: block;
+  height: 100%;
+  background: var(--lime);
+  transform-origin: left;
+}
+.vzBarGroup .vzHBar:nth-child(2) i {
+  background: repeating-linear-gradient(
+    -52deg,
+    #99673a 0 2px,
+    transparent 2px 5px
+  );
+}
+.vzEnds {
+  margin: 0 0 0.48em;
+}
+.vzEnds b {
+  font-weight: 540;
+}
+.vzEnds span,
+.vzTicks,
+.vzSub,
+.vzDemo,
+.vzDepart > span,
+.vzCases button {
+  font: var(--monoV);
+  text-transform: uppercase;
+  letter-spacing: 0.035em;
+}
+.vzTicks {
+  margin-top: 0.8em;
+  opacity: 0.78;
+}
+.vzPanel {
+  padding: clamp(68px, 7vw, 148px) var(--margin);
+  background:
+    radial-gradient(ellipse at 77% 82%, #23372f6b, transparent 53%), #101815;
+  color: var(--ivory);
+  display: grid;
+  grid-template-columns: 0.8fr 1.35fr;
+  align-items: center;
+  gap: 7.5vw;
+  --focus: #ffb267;
+}
+.vzPanel button:hover:not([aria-pressed="true"]),
+.vzPanel a:hover {
+  color: var(--orange);
+  border-color: var(--orange);
+}
+.vzIntro {
+  display: flex;
+  align-items: flex-start;
+}
+.vzIntro > .cap {
+  color: var(--ivory);
+  margin-bottom: 2em;
+}
+.vzIntro h2 {
+  font-size: clamp(40px, 4.45vw, 105px);
+  line-height: 1.01;
+  letter-spacing: -0.046em;
+  text-wrap: balance;
+}
+.vzIntro p {
+  font-size: clamp(17px, 1.4vw, 32px);
+  line-height: 1.39;
+  margin: 1.25em 0;
+  color: #dedfd8;
+  max-width: 36ch;
+}
+.vzDemo {
+  color: var(--orange);
+  margin-top: 2.5em;
+}
+.vzStatus {
+  margin-top: 1.5em;
+  border-top: 1px solid var(--lineV);
+  padding-top: 1.12em;
+  line-height: 1.4;
+}
+.vzStatus b {
+  font-weight: 550;
+}
+.vzStatus span {
+  text-align: right;
+}
+.vzPlan {
+  width: 100%;
+  height: auto;
+  background: radial-gradient(#f4ece01c 0.8px, transparent 1px) center/14px 14px;
+}
+.vzSlider {
+  width: 100%;
+  flex-wrap: wrap;
+  border-top: 1px solid var(--lineV);
+  padding-top: 15px;
+  cursor: pointer;
+}
+.vzSlider output {
+  font: 500 clamp(19px, 1.6vw, 32px) var(--mono);
+  color: var(--lime);
+}
+.vzSlider input[type="range"] {
+  appearance: none;
+  -webkit-appearance: none;
+  display: block;
+  width: 100%;
+  border: none;
+  border-radius: 0;
+  box-shadow: none;
+  background: linear-gradient(90deg, var(--lime) var(--pct), #536159 var(--pct))
+    center/100% 4px no-repeat;
+  padding: 0;
+  margin: 0;
+  cursor: ew-resize;
+  height: 38px;
+  min-height: 0;
+}
+.vzSlider input::-webkit-slider-thumb {
+  appearance: none;
+  width: 22px;
+  height: 22px;
+  background: var(--ivory);
+  border-radius: 50%;
+  border: 4px solid #164c3d;
+  box-shadow: 0 0 0 1px var(--ivory);
+}
+.vzSlider input::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  background: var(--ivory);
+  border-radius: 50%;
+  border: 4px solid #164c3d;
+  box-shadow: 0 0 0 1px var(--ivory);
+}
+.vzWindow .vzTrack:after {
+  content: "";
+  position: absolute;
+  left: var(--at);
+  top: -5px;
+  bottom: -5px;
+  width: 2px;
+  background: #fff;
+  box-shadow: 0 0 0 1px #191e19b0;
+}
+.vzWindow:first-child .vzTrack i,
+.vzDistance .vzHBar:nth-child(3) i,
+.vzMissing .vzDistance .vzHBar:nth-child(4) i {
+  background: repeating-linear-gradient(-52deg, #ffad73 0 3px, #533b2a 3px 7px);
+}
+.vzWindow:first-child,
+.vzDistance .vzHBar:nth-child(3) span,
+.vzMissing .vzDistance .vzHBar:nth-child(4) span {
+  color: var(--orange);
+}
+.vzWindow:first-child b {
+  color: var(--ivory);
+}
+
+.vz-schedule .vzStatus,
+.vz-distance .vzStatus,
+.vz-grid .vzStatus {
+  min-height: 4.2em;
+  align-items: flex-start;
+}
+.vzDelta {
+  font-size: clamp(70px, 8.1vw, 158px);
+  line-height: 0.99;
+  letter-spacing: -0.065em;
+  font-weight: 460;
+  margin-bottom: 0.1em;
+}
+.vzDelta span {
+  font-size: 0.57em;
+}
+.vzSub {
+  color: #cfdbd0;
+}
+.vzDistance .vzHBar:nth-child(4) span {
+  color: var(--lime);
+}
+.vzDistance .vzHBar:nth-child(4) .vzTrack:before {
+  content: "";
+  position: absolute;
+  height: 145%;
+  top: -22%;
+  width: 2px;
+  left: 56.666666%;
+  background: #18201d;
+  z-index: 1;
+}
+.vzDistance .vzTrack {
+  height: clamp(22px, 2.35vw, 58px);
+}
+.vzClock {
+  grid-template-columns: 1.3fr 1fr;
+}
+.vzSweep {
+  transition: stroke-dasharray 0.42s ease;
+}
+.vzClock .vzCenter strong {
+  font-size: clamp(56px, 6.75vw, 138px);
+  font-variant-numeric: tabular-nums;
+}
+.vzDepart b {
+  display: block;
+  margin-top: 0.55em;
+  font-size: clamp(26px, 2.5vw, 56px);
+  font-weight: 490;
+  letter-spacing: -0.035em;
+  line-height: 1.06;
+}
+.vzDepart .vzStatus {
+  color: var(--lime);
+}
+.vzExpired .vzDepart .vzStatus,
+.vzExpired .vzCenter,
+.vzExpired .vzSlider output {
+  color: var(--orange);
+}
+.vzProgress {
+  margin: 0.6em 0 1.15em;
+}
+.vzProgress b {
+  font-size: 1.6em;
+  font-weight: 520;
+  letter-spacing: -0.03em;
+  color: var(--lime);
+  margin-right: 8px;
+}
+.vzCases {
+  display: grid;
+  grid-template-columns: repeat(10, 1fr);
+  gap: 6px;
+}
+.vzCases button {
+  display: grid;
+  place-items: center;
+  border: 1px solid var(--lineV);
+  aspect-ratio: 1;
+  min-height: 38px;
+  transition:
+    background 0.2s,
+    color 0.2s;
+}
+.vzCases .vzFilled {
+  color: var(--ink);
+  background: var(--lime);
+}
+.vzCases button[aria-pressed="true"] {
+  box-shadow: inset 0 0 0 2px var(--orange);
+  border-color: var(--orange);
+}
+.vzCases button.vzFilled:hover {
+  color: #111;
+  background: #f2efde;
+}
+.vzTable {
+  border-collapse: collapse;
+  width: 100%;
+  table-layout: fixed;
+  color: inherit;
+  font-size: inherit;
+  margin: 0;
+}
+.vzTable th,
+.vzTable td {
+  text-align: right;
+  font-weight: 465;
+  padding: 1.25em 0;
+  border-bottom: 1px solid var(--lineV);
+  line-height: 1.25;
+  font-variant-numeric: tabular-nums;
+}
+.vzTable tr > *:first-child {
+  text-align: left;
+  width: 34%;
+}
+.vzTable thead th {
+  font: var(--monoV);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  color: #cfdbd0;
+}
+.vzTable td b {
+  font-weight: 540;
+}
+.vzTable td div {
+  margin-top: 9px;
+  position: relative;
+  height: 9px;
+  background: #fff1;
+}
+.vzTable td div:before {
+  position: absolute;
+  content: "";
+  top: -3px;
+  bottom: -3px;
+  width: 1px;
+  left: 50%;
+  background: #fff7;
+}
+.vzTable td i {
+  position: absolute;
+  transform-origin: right;
+}
+.vzTable tbody tr:first-child i {
+  transform-origin: left;
+  background: var(--orange);
+}
+.vzTable tbody tr:hover {
+  background: #fcf9ed09;
+}
+.vz-about .vzCredits {
+  margin: 0;
+  color: #d0dad6;
+}
+.vzTraveler {
+  opacity: 0;
+  pointer-events: none;
+}
+@keyframes vzGrow {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+@keyframes vzStroke {
+  from {
+    stroke-dasharray: 0 100;
+  }
+}
+@keyframes vzPath {
+  from {
+    stroke-dashoffset: 1;
+  }
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+@keyframes vzArrive {
+  from {
+    transform: translateY(10px);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@keyframes vzTravel {
+  0% {
+    offset-distance: 0%;
+    opacity: 0;
+  }
+  9%,
+  92% {
+    opacity: 1;
+  }
+  100% {
+    offset-distance: 100%;
+    opacity: 0;
+  }
+}
+@media (prefers-reduced-motion: no-preference) {
+  body:not(.nomove) .vzIn :is(.vzTrack, .vzTable) i {
+    animation: vzGrow 1.05s cubic-bezier(0.19, 0.7, 0.23, 1) var(--delay, 0s)
+      backwards;
+  }
+  body:not(.nomove) .vzIn :is(.vzArc, .vzSweep) {
+    animation: vzStroke 1.18s cubic-bezier(0.19, 0.7, 0.23, 1) backwards;
+  }
+  body:not(.nomove) .vzIn .vzRoute {
+    stroke-dasharray: 1;
+    animation: vzPath 1.1s cubic-bezier(0.47, 0, 0.32, 1) backwards;
+  }
+  body:not(.nomove) .vzIn .vzDot {
+    animation: vzArrive 0.32s 0.96s backwards;
+  }
+  body:not(.nomove) .vzIn .vzCases button {
+    animation: vzArrive 0.42s var(--delay) backwards;
+  }
+  body:not(.nomove) .routeMap.vzIn .vzTraveler {
+    animation: vzTravel 2.2s 0.14s ease-in-out both;
+  }
+}
+@media (max-width: 1150px) {
+  .vzPanel {
+    gap: 5vw;
+    grid-template-columns: 0.84fr 1.16fr;
+  }
+  .vzSplit {
+    gap: 3vw;
+    grid-template-columns: 1.5fr 1fr;
+  }
+  .vzBarGroup {
+    padding-left: 3vw;
+  }
+  .vzCenter strong {
+    font-size: 3.6vw;
+  }
+  .vzCenter span {
+    font-size: 12px;
+    max-width: 50%;
+  }
+  .vzLegend button {
+    gap: 10px;
+  }
+  .vzCases {
+    grid-template-columns: repeat(6, 1fr);
+  }
+}
+@media (max-width: 850px) {
+  .vzPanel,
+  .vzSplit {
+    grid-template-columns: 100%;
+    gap: 40px;
+  }
+  .vzPanel {
+    padding-block: 60px;
+  }
+  .vzHome {
+    padding-block: 36px;
+    margin: 0 0 22px;
+  }
+  .vzHomeTitle {
+    align-items: flex-start;
+    gap: 22px;
+    flex-wrap: wrap;
+    margin-bottom: 30px;
+  }
+  .vzBarGroup {
+    padding: 24px 0 0;
+    border: 0;
+    border-top: 1px solid var(--lineV);
+  }
+  .vzDonut,
+  .vzClock {
+    gap: 6vw;
+  }
+  .vzCenter strong {
+    font-size: 7vw;
+  }
+  .vzCenter span {
+    font-size: clamp(12px, 2.35vw, 17px);
+  }
+  .vzIntro p {
+    max-width: 43ch;
+  }
+  .vzIntro .cap {
+    margin-bottom: 22px;
+  }
+  .vzDemo {
+    margin-top: 24px;
+  }
+  .vzTabs button {
+    padding: 0.65em 0.91em;
+  }
+  .vzClock .vzCenter strong {
+    font-size: 11vw;
+  }
+  .vzDepart b {
+    font-size: 5vw;
+  }
+  .vzStatus {
+    font-size: 15px;
+  }
+  .vzCases {
+    grid-template-columns: repeat(6, 1fr);
+  }
+  .vzGraph {
+    min-width: 0;
+  }
+}
+@media (max-width: 580px) {
+  .vzDonut {
+    grid-template-columns: 100%;
+    gap: 22px;
+  }
+  .vzDonut .vzRound {
+    width: 70%;
+    max-width: 264px;
+    justify-self: center;
+  }
+  .vzCenter strong {
+    font-size: clamp(38px, 12vw, 57px);
+  }
+  .vzCenter span {
+    font-size: 14px;
+  }
+  .vzLegend button {
+    gap: 15px;
+  }
+  .vzNote {
+    min-height: 0;
+  }
+  .vzPlan text {
+    font-size: 21px;
+  }
+  .vzClock {
+    grid-template-columns: 100%;
+    gap: 14px;
+  }
+  .vzClock .vzRound {
+    width: 70%;
+    max-width: 270px;
+    justify-self: center;
+  }
+  .vzClock .vzCenter strong {
+    font-size: 17vw;
+  }
+  .vzDepart b {
+    font-size: 28px;
+  }
+  .vzDepart br {
+    display: none;
+  }
+  .vzDepart br + * {
+    margin-left: 0.2em;
+  }
+  .vzDepart .vzStatus {
+    margin-top: 1em;
+  }
+  .vzTable {
+    font-size: 14px;
+  }
+  .vzTable thead th {
+    font-size: 10px;
+  }
+  .vzTable tr > *:first-child {
+    width: 30%;
+  }
+  .vzStatus {
+    flex-wrap: wrap;
+    gap: 4px 10px;
+  }
+  .vzIntro h2 {
+    font-size: clamp(36px, 9.8vw, 48px);
+  }
+  .vzCases {
+    grid-template-columns: repeat(5, 1fr);
+  }
+  .vz-grid .vzStatus {
+    min-height: 6em;
+  }
+}
+@media (max-width: 365px) {
+  .vzTable {
+    font-size: 13px;
+  }
+  .vzTable thead th {
+    font-family: var(--sans);
+    letter-spacing: 0;
+  }
+  .vzTabs button {
+    font-size: 13px;
+    padding-inline: 0.75em;
+  }
+}
+
+.vzTicks {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr) 0;
+  gap: 0;
+}
+.vzTicks span {
+  white-space: nowrap;
+  justify-self: start;
+}
+.vzTicks span:nth-child(2),
+.vzTicks span:nth-child(3) {
+  transform: translateX(-50%);
+}
+.vzTicks span:last-child {
+  justify-self: end;
+}
+.vzWindow .vzTrack,
+.vzTrack {
+  overflow: visible;
+}
+.vzLegend button {
+  padding-left: 5px;
+}
+@media (max-width: 420px) {
+  .vzTable td div {
+    margin-left: 8px;
+  }
+  .vz-schedule .vzEnds b {
+    font-size: 14px;
+  }
+  .vzStatus span {
+    text-align: left;
+  }
+}

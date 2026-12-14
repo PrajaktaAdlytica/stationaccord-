@@ -1,0 +1,18 @@
+:root {
+  --ink: #10251f;
+  --deep: #07392f;
+  --green: #007456;
+  --pine: #005e46;
+  --text: #455850;
+  --muted: #586b63;
+  --line: #d8e0db;
+  --paper: #f7f9f7;
+  --pale: #e1f2ea;
+  --red: #b63224;
+  --amber: #8e5400;
+  --focus: #6047d8;
+  --gutter: clamp(24px, 5.55vw, 118px);
+  --nav: 82px;
+  --sans: "DM Sans", Arial, sans-serif;
+  --mono: ui-monospace, "SFMono-Regular", Menlo, monospace;
+}

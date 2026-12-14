@@ -1,0 +1,32 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StationAccord · Identity studies</title><link rel="icon" href="ICONURL">
+<style>FONTS
+*{box-sizing:border-box}body{font-family:'Inter Tight',Arial,sans-serif;margin:0;color:#101b17;background:#f6f4ed}header,main,footer{padding:2vw 6vw}header,section,.row,.actions,footer{display:flex;align-items:center;justify-content:space-between;gap:1em}
+header{background:#0b1410;color:#fef9e8}header svg{width:210px;color:inherit}svg svg{color:inherit}small,.caption{font:500 clamp(11px,.91vw,16px)/1.4 Plex,monospace;letter-spacing:.025em;text-transform:uppercase}h1,h2{font-weight:535;letter-spacing:-.048em;margin:0;line-height:1}
+section{padding:2.3vw 0 4vw}section p{max-width:33ch;margin:0;line-height:1.42;font-size:clamp(16px,1.35vw,23px)}h1{font-size:clamp(48px,6.3vw,130px)}h2{font-size:clamp(26px,2.35vw,60px)}
+.board{display:grid;grid-template-columns:1fr 1fr;gap:3.7vw 2vw}
+article{min-width:0}
+.visual{display:flex;height:clamp(155px,14vw,350px);align-items:center;justify-content:center;position:relative;overflow:hidden}
+.visual svg{width:28%;height:64%;color:inherit}
+.visual small{position:absolute;top:16px;left:18px}
+.locks{display:flex;align-items:center;justify-content:space-between;padding:1.7vw 2vw;background:#fffdf5;border:1px solid #192e2218;gap:1em}
+.locks>svg{width:51%;color:#112921}.sizes{display:flex;align-items:center;gap:16px;color:#13271d}
+.row{padding-top:1.45vw}.row small{color:#52665a}
+.actions{justify-content:flex-start;gap:1.8em;flex-wrap:wrap}
+article p{line-height:1.38;font-size:clamp(16px,1.17vw,22px);margin:13px 0 18px;max-width:48ch}
+a{color:inherit;text-decoration:none;font-weight:570;font-size:clamp(14px,1vw,21px);padding:.66em 0;border-bottom:1px solid currentColor}
+a:hover,a:focus-visible{color:#aa4b16}header a:hover{color:#ffb77f}
+footer{margin-top:3vw;border-top:1px solid #151e1633;padding-bottom:5vw}
+@media(max-width:780px){header{padding-block:22px}header svg{width:155px}header small{font-size:9px}section,footer{align-items:start;flex-direction:column;padding-block:34px}.board{display:block}.locks{padding:16px}.locks>svg{width:57%}.sizes{gap:10px}.row{padding-top:18px}article{margin-bottom:44px}footer{margin-top:0}}
+@media(max-width:355px){.sizes svg:last-child{display:none}.actions{gap:12px}header svg{width:128px}}
+</style>
+<header>ORIGINAL<small>Identity studies &nbsp; / &nbsp; 01—04</small></header>
+<main><section><h1>Four routes to an icon.</h1><p>Compare the symbols at sign and browser sizes. Platform arch is the current identity. Preview the alternatives on the site.</p></section>
+<div class="board"></div></main><footer><small>StationAccord &nbsp; / &nbsp; Platform arch</small><a href="StationAccord-Studio.html">Open Platform arch ↗</a></footer>
+<script>
+const marks=OPTIONS
+document.querySelector('.board').innerHTML=marks.map(([id,name,copy,bg,fg,svg,lock],i)=>`<article><div style="background:${bg};color:${fg}" class="visual"><small>0${1+i} / 04</small>${svg}</div><div class="locks">${lock}<div class="sizes">${[16,24,32].map(size=>svg.replace('<svg ','<svg style="width:'+size+'px;height:'+size+'px" ')).join('')}</div></div>
+<div class="row"><h2>${name}</h2><small>16 · 24 · 32 px</small></div><p>${copy}</p><div class="actions"><a href="StationAccord-Studio.html?mark=${id}" target="_blank" rel="noopener">Try on website ↗</a>
+<a download="StationAccord-${id}.svg" href="data:image/svg+xml;base64,${btoa(svg)}">Icon ↓</a>
+<a download="StationAccord-${id}-lockup.svg" href="data:image/svg+xml;base64,${btoa(lock)}">Logo ↓</a></div></article>`).join('')
+</script></html>

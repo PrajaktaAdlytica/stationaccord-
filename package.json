@@ -1,0 +1,19 @@
+{
+  "name": "stationaccord-preview",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  },
+  "dependencies": {
+    "gsap": "3.15.1",
+    "lucide": "1.91.0",
+    "@fontsource-variable/dm-sans": "5.3.1",
+    "@fontsource-variable/inter-tight": "5.3.1",
+    "@fontsource/ibm-plex-mono": "5.3.2",
+    "three": "0.187.0"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}
