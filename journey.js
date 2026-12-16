@@ -1,3 +1,4 @@
+import { team } from "./team.js";
 const arrow = `<svg aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65"><path d="M2 12H21M13 4l8 8-8 8"/></svg>`;
 const cap = (t) => `<div class="cap">${t}</div>`;
 const ext = (h, label) =>
@@ -168,7 +169,7 @@ function start(frames) {
 function end(frames) {
   return `<section class="crew more"><div class="aperture" aria-hidden="true"><i></i><i></i></div><img class="opsPhoto" alt="Station coordinator in a control room overlooking the platforms." src="${frames[16]}"><div class="crewBody">${cap("Teams")}<h2>Who clears<br>the route?</h2><div class="roleSwitch" role="group" aria-label="Team role">${assignments.map(([label], j) => `<button data-crew="${j}" aria-pressed="${!j}">0${j + 1} &nbsp; ${label}</button>`).join("")}</div><div class="roleBody" aria-live="polite">${teamText(0)}</div></div></section>
 <section class="voices more"><div class="asideReview">${cap("Case reviews")}<h2>From the <br>station desk.</h2><p>Fictional reviewer notes from the North Quay Metro walkthrough.</p><div class="turns"><button aria-label="Previous review" data-review="-1">${arrow}</button><span>01 / 03</span><button aria-label="Next review" data-review="1">${arrow}</button></div></div><div class="quotation" aria-live="polite">${reviewText(0)}</div></section>
-${companies()}${pricing()}</div>`;
+${companies()}${team()}${pricing()}</div>`;
 }
 
 function journey(reduced, track) {

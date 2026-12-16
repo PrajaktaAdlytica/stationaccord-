@@ -1,3 +1,4 @@
+import { team } from "./team.js";
 import { studio, invitation as inviteArtwork, footerArt } from "./studio.js";
 import { mountCharts } from "./charts.js";
 import { start, end, journey } from "./journey.js";
@@ -250,7 +251,7 @@ function header() {
 function foot() {
   return `<footer class="sitefoot"><div class="footlinks"><div>${logo}<p>Step-free detours for rail<br> and metro teams.</p>${pageLink("contact", "Request a demo")}</div>
 <div>${kicker("Products")}${products.map((p) => `<a href="#${pd(p)}">${p[1]}</a>`).join("")}</div>
-<div>${kicker("StationAccord")}<a href="#about">About us</a><a href="#pilot">Paid pilot</a><a href="#contact">Contact</a><a href="#sign-in">Sign in</a></div>
+<div>${kicker("StationAccord")}<a href="#about">About us</a><a href="#team">Team</a><a href="#pilot">Paid pilot</a><a href="#contact">Contact</a><a href="#sign-in">Sign in</a></div>
 <div>${kicker("Explore")}<a href="#demo">Open workbench</a><a href="#evaluation">Evaluation plan</a><a href="#demo/CR-018?view=sources">Unresolved case</a><button data-do="top">Back to top ${ic(ArrowUpRight, 16)}</button></div></div>
 ${footerArt()}<div class="legal"><span>© StationAccord 2026</span><a href="#privacy">Privacy</a><button data-do="motion">Motion ${reduced() ? "off" : "on"}</button><button data-do="metrics">Local activity</button></div></footer>`;
 }
@@ -682,6 +683,7 @@ function render(stay = false) {
         "sign-in": "Station workspace",
         evaluation: "Evaluation plan",
         privacy: "Privacy",
+        team: "Team",
         products: "Products",
       }[page] ||
       (isHome
@@ -710,7 +712,7 @@ function render(stay = false) {
           ? inquiry(page === "pilot")
           : page === "privacy"
             ? privacy()
-            : page === "about"
+            : page === "team" ? team(true) : page === "about"
               ? about()
               : page === "products"
                 ? collection() + exercise() + invitation()

@@ -123,7 +123,7 @@ for (const compare of [false, true]) {
       },
     })
   ).outputFiles[0].text;
-  let html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Check maintenance notices, compare step-free detours and approve passenger updates with StationAccord. Explore a simulated station case."><title>StationAccord — Step-free detours</title><link rel="icon" type="image/svg+xml" sizes="any" href="${fav}"><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,${data("brand/apple-touch-icon.png")}"><meta name="application-name" content="StationAccord"><meta name="theme-color" content="#060d0d"><style>@font-face{font-family:'DM Sans';src:url(data:font/woff2;base64,${data(font)}) format('woff2');font-weight:100 1000;font-display:swap}${read("brand/identity.css")}${fonts}${read("style.css")}${read("cinema.css")}${read("site.css")}${read("journey.css")}${read("charts.css")}${read("studio.css")}${read("opening.css")}</style></head><body><a class="skip" href="#main">Skip to content</a><div id="root"></div><dialog></dialog><div id="notice" role="status"></div><script type="application/json" id="reel">${JSON.stringify(shots)}</script><script>${app.replaceAll("</script", "<\\/script")}</script><!--${license.replaceAll("--", "—")}--></body></html>`;
+  let html = `<!DOCTYPE html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><meta name="description" content="Check maintenance notices, compare step-free detours and approve passenger updates with StationAccord. Explore a simulated station case."><title>StationAccord — Step-free detours</title><link rel="icon" type="image/svg+xml" sizes="any" href="${fav}"><link rel="apple-touch-icon" sizes="180x180" href="data:image/png;base64,${data("brand/apple-touch-icon.png")}"><meta name="application-name" content="StationAccord"><meta name="theme-color" content="#060d0d"><style>@font-face{font-family:'DM Sans';src:url(data:font/woff2;base64,${data(font)}) format('woff2');font-weight:100 1000;font-display:swap}${read("brand/identity.css")}${fonts}${read("style.css")}${read("cinema.css")}${read("site.css")}${read("journey.css")}${read("charts.css")}${read("studio.css")}${read("opening.css")}${read("team.css")}</style></head><body><a class="skip" href="#main">Skip to content</a><div id="root"></div><dialog></dialog><div id="notice" role="status"></div><script type="application/json" id="reel">${JSON.stringify(shots)}</script><script>${app.replaceAll("</script", "<\\/script")}</script><!--${license.replaceAll("--", "—")}--></body></html>`;
   fs.writeFileSync(
     compare ? "StationAccord-Entrances.html" : "StationAccord-Studio.html",
     html,
@@ -131,6 +131,7 @@ for (const compare of [false, true]) {
 }
 
 fs.mkdirSync("dist", {recursive: true});
+fs.cpSync("portraits", "dist/portraits", { recursive: true });
 fs.copyFileSync("StationAccord-Studio.html", "dist/index.html");
 for (const file of ["favicon.ico", "favicon.svg", "apple-touch-icon.png", "favicon-32.png"]) {
   fs.copyFileSync("brand/" + file, "dist/" + file);
